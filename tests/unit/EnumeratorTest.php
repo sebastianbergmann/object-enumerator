@@ -296,7 +296,7 @@ final class EnumeratorTest extends TestCase
     {
         $initialized = false;
 
-        $lazy = (new ReflectionClass(ClassWithPublicProperties::class))->newLazyGhost(
+        $lazy = new ReflectionClass(ClassWithPublicProperties::class)->newLazyGhost(
             static function (ClassWithPublicProperties $object) use (&$initialized): void
             {
                 $initialized = true;
@@ -316,7 +316,7 @@ final class EnumeratorTest extends TestCase
     {
         $initialized = false;
 
-        $lazy = (new ReflectionClass(ClassWithPublicProperties::class))->newLazyProxy(
+        $lazy = new ReflectionClass(ClassWithPublicProperties::class)->newLazyProxy(
             static function (ClassWithPublicProperties $object) use (&$initialized): ClassWithPublicProperties
             {
                 $initialized = true;
@@ -339,7 +339,7 @@ final class EnumeratorTest extends TestCase
     {
         $initialized = false;
 
-        $lazy = (new ReflectionClass(ClassWithPublicProperties::class))->newLazyGhost(
+        $lazy = new ReflectionClass(ClassWithPublicProperties::class)->newLazyGhost(
             static function (ClassWithPublicProperties $object) use (&$initialized): void
             {
                 $initialized = true;
@@ -364,7 +364,7 @@ final class EnumeratorTest extends TestCase
         $a = new stdClass;
         $b = new stdClass;
 
-        $lazy = (new ReflectionClass(ClassWithPublicProperties::class))->newLazyGhost(
+        $lazy = new ReflectionClass(ClassWithPublicProperties::class)->newLazyGhost(
             static function (ClassWithPublicProperties $object) use ($a, $b): void
             {
                 $object->object = $a;
@@ -372,7 +372,7 @@ final class EnumeratorTest extends TestCase
             },
         );
 
-        (new ReflectionClass(ClassWithPublicProperties::class))->initializeLazyObject($lazy);
+        new ReflectionClass(ClassWithPublicProperties::class)->initializeLazyObject($lazy);
 
         $objects = (new Enumerator)->enumerate($lazy);
 

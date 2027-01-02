@@ -13,20 +13,21 @@
         "issues": "https://github.com/sebastianbergmann/object-enumerator/issues",
         "security": "https://github.com/sebastianbergmann/object-enumerator/security/policy"
     },
+    "minimum-stability": "dev",
     "prefer-stable": true,
     "config": {
         "platform": {
-            "php": "8.4.1"
+            "php": "8.5.12"
         },
         "optimize-autoloader": true,
         "sort-packages": true
     },
     "require": {
-        "php": ">=8.4",
-        "sebastian/recursion-context": "^8.0.1"
+        "php": ">=8.5.12",
+        "sebastian/recursion-context": "^9.0"
     },
     "require-dev": {
-        "phpunit/phpunit": "^13.5.7"
+        "phpunit/phpunit": "^14.0"
     },
     "autoload": {
         "classmap": [
@@ -40,7 +41,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "8.1-dev"
+            "dev-main": "9.0-dev"
         }
     }
 }
